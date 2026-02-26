@@ -52,7 +52,7 @@ export const menuData = ({
       ],
     },
     {
-      title: i18n.t("Student"),
+      title: i18n.t("STRIDE Learner"),
       id: "student",
       displayInMenu: true,
       subItems: [

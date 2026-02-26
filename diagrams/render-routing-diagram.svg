@@ -1,0 +1,97 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="1200" viewBox="0 0 1000 1200">
+  <style>
+    .box { fill:#f7fbff; stroke:#2b6cb0; stroke-width:2; }
+    .small { fill:#fff; stroke:#cbd5e1; stroke-width:1; }
+    .label { font-family: Inter, Arial, sans-serif; font-size:14px; fill:#0f172a; }
+    .title { font-family: Inter, Arial, sans-serif; font-size:18px; font-weight:600; fill:#0f172a; }
+    .arrow { stroke:#475569; stroke-width:2; fill:none; marker-end:url(#arrowhead); }
+  </style>
+
+  <defs>
+    <marker id="arrowhead" markerWidth="10" markerHeight="7" refX="10" refY="3.5" orient="auto" markerUnits="strokeWidth">
+      <polygon points="0 0, 10 3.5, 0 7" fill="#475569" />
+    </marker>
+  </defs>
+
+  <text x="20" y="28" class="title">Render &amp; Routing Diagram</text>
+
+  <!-- App mount -->
+  <g transform="translate(40,60)">
+    <rect class="box" x="0" y="20" width="920" height="72" rx="8" />
+    <text x="16" y="52" class="label">App mount — <tspan font-weight="700">src/app/app.tsx</tspan></text>
+    <text x="16" y="72" class="label">calls initializeDB() and shows loading until ready</text>
+  </g>
+
+  <!-- AppWrapper -->
+  <g transform="translate(120,160)">
+    <rect class="box" x="0" y="0" width="760" height="64" rx="8" />
+    <text x="16" y="32" class="label">AppWrapper (baseUrl, i18n, dataStore keys)</text>
+  </g>
+
+  <!-- InitializeWrapper -->
+  <g transform="translate(160,250)">
+    <rect class="box" x="0" y="0" width="680" height="56" rx="8" />
+    <text x="16" y="32" class="label">InitializeWrapper</text>
+  </g>
+
+  <!-- Router -->
+  <g transform="translate(200,330)">
+    <rect class="box" x="0" y="0" width="600" height="80" rx="8" />
+    <text x="16" y="28" class="label">Router — HashRouter (<tspan font-weight="700">src/router/router.tsx</tspan>)</text>
+    <text x="16" y="52" class="label">/ redirects to /semis</text>
+  </g>
+
+  <!-- Arrow chain -->
+  <path class="arrow" d="M500 132 L500 160" />
+  <path class="arrow" d="M500 224 L500 250" />
+  <path class="arrow" d="M500 312 L500 330" />
+
+  <!-- /semis block -->
+  <g transform="translate(220,430)">
+    <rect class="small" x="0" y="0" width="560" height="40" rx="6" />
+    <text x="14" y="26" class="label">/semis element renders:</text>
+  </g>
+
+  <!-- Sync + Layout -->
+  <g transform="translate(120,490)">
+    <rect class="box" x="0" y="0" width="760" height="84" rx="8" />
+    <text x="16" y="28" class="label">SyncUrlWithGlobalShell</text>
+    <text x="16" y="52" class="label">WithSideBarLayout (SideBar + LayoutWrapper → Outlet)</text>
+  </g>
+
+  <path class="arrow" d="M500 410 L500 490" />
+
+  <!-- WithSideBarLayout detail -->
+  <g transform="translate(80,600)">
+    <rect class="small" x="0" y="0" width="380" height="200" rx="6" />
+    <text x="12" y="22" class="label">SideBar</text>
+    <text x="12" y="44" class="label">- menuData from useMenuData()</text>
+
+    <rect class="small" x="420" y="0" width="240" height="200" rx="6" />
+    <text x="428" y="22" class="label">LayoutWrapper</text>
+    <text x="428" y="44" class="label">- contains <tspan font-weight="700">Outlet</tspan> where pages render</text>
+  </g>
+
+  <path class="arrow" d="M420 574 L420 600" />
+
+  <!-- Outlet -> Routes -->
+  <g transform="translate(120,840)">
+    <rect class="box" x="0" y="0" width="760" height="220" rx="8" />
+    <text x="16" y="28" class="label">Outlet → RouteList() routes (src/router/routeList.tsx)</text>
+    <text x="16" y="52" class="label">Examples:</text>
+    <text x="36" y="76" class="label">/semis/enrollments → EnrollmentPage</text>
+    <text x="36" y="96" class="label">/semis/attendance → AttendancePage</text>
+    <text x="36" y="116" class="label">/semis/performance → Performance</text>
+    <text x="36" y="136" class="label">/semis/transfer → Transfer</text>
+    <text x="36" y="156" class="label">/semis/school-calendar/* → SchoolCalendar</text>
+  </g>
+
+  <path class="arrow" d="M620 774 L620 840" />
+
+  <!-- Footer note -->
+  <text x="20" y="1120" class="label">
+    Note: Each route element also includes SyncUrlWithGlobalShell to dispatch 'popstate' for Global Shell URL sync.
+  </text>
+
+</svg>
